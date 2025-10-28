@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Affine Cipher — Simulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="simulation-page">
+
+  <!-- Navbar (same on all pages) -->
+  <nav class="navbar">
+    <div class="nav-left">Affine Cipher</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="theory.html">Theory</a></li>
+      <li><a href="simulation.html" class="active">Simulation</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="container" style="padding-top:120px;">
+    <section class="sim-card" style="max-width:1000px; margin: 0 auto;">
+      <h2>Affine Cipher — Simulation</h2>
+
+      <!-- Inputs -->
+      <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:16px;">
+        <div style="flex:1 1 480px;">
+          <label for="message">Message (plaintext / ciphertext)</label>
+          <textarea id="message" rows="3" placeholder="Enter message here..."></textarea>
+
+          <div class="key-row" style="margin-top:8px;">
+            <div style="flex:1">
+              <label for="a">Key a</label>
+              <input id="a" type="number" value="5" />
+            </div>
+            <div style="flex:1">
+              <label for="b">Key b</label>
+              <input id="b" type="number" value="8" />
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <button class="btn" id="encryptBtn">Encrypt →</button>
+            <button class="btn" id="decryptBtn">Decrypt →</button>
+            <button class="btn outline" id="clearAll">Clear</button>
+          </div>
+
+          <!-- Output -->
+          <div style="margin-top:14px;">
+            <label>Output</label>
+            <div id="output" class="output-area"></div>
+          </div>
+
+          <!-- Step-by-step working -->
+          <div style="margin-top:26px;">
+            <h3>Step-by-step working:</h3>
+            <div id="stepsContainer" class="steps-container"></div>
+          </div>
+
+          <!-- Key Validator Section -->
+          <aside class="help-card" style="margin-top:26px;">
+            <h3>Key Validator</h3>
+            <p>Enter <code>a</code> to check if it's valid (gcd(a,26)=1) and get its modular inverse.</p>
+            <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+              <input id="a_check" type="number" value="5" />
+              <button id="checkBtn" class="btn small">Check</button>
+            </div>
+            <div id="checkResult" class="chip" style="margin-top:10px;">Status: —</div>
+
+            <h3 style="margin-top:18px;">Tips</h3>
+            <ul>
+              <li>Only alphabetic letters are transformed (A–Z, a–z).</li>
+              <li>Case is preserved.</li>
+              <li>Non-letters (spaces, punctuation) remain unchanged.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Affine Cipher Simulator — Cryptography Assignment</p>
+  </footer>
+
+  <script src="affine.js"></script>
+</body>
+</html>

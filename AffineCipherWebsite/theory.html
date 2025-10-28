@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theory — Affine Cipher</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Extra styling specific to theory page */
+
+    body {
+      background: linear-gradient(135deg, #f5f9ff, #eef3ff, #f7faff);
+      color: #222;
+      animation: fadeIn 1.2s ease-in;
+    }
+
+    .content-box {
+      background: white;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      animation: slideUp 0.8s ease-in-out;
+    }
+
+    h1 {
+      color: #3c59b0;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 8px rgba(90, 120, 255, 0.3);
+    }
+
+    h2, h3 {
+      color: #2f3e8c;
+      margin-top: 20px;
+    }
+
+    code {
+      background: #eef2ff;
+      color: #2f3e8c;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    ul, p {
+      line-height: 1.6;
+    }
+
+    .chip {
+      display: inline-block;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      margin: 6px;
+      font-weight: 500;
+      box-shadow: 0 0 8px rgba(100, 100, 255, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .chip:hover {
+      transform: scale(1.1);
+    }
+
+    .example-box {
+      background: #f8faff;
+      border-left: 5px solid #6373ff;
+      padding: 15px 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 5px #667eea; }
+      to { box-shadow: 0 0 15px #8f94fb; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">Affine Cipher</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="theory.html" class="active">Theory</a></li>
+      <li><a href="simulation.html">Simulation</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="content-box">
+    <h1>Theory — Affine Cipher</h1>
+    <p>
+      The <strong>Affine Cipher</strong> is a <em>monoalphabetic substitution cipher</em> 
+      defined by the following formulas:
+    </p>
+
+    <p><code>E(x) = (a × x + b) mod 26</code> &nbsp;&nbsp;&nbsp;&nbsp;
+    <code>D(y) = a⁻¹ × (y − b) mod 26</code></p>
+
+    <h3>Explanation</h3>
+    <ul>
+      <li>Convert each letter to a number: A = 0, B = 1, ..., Z = 25.</li>
+      <li><code>a</code> and <code>b</code> are integer keys.</li>
+      <li><code>a</code> must be <strong>coprime with 26</strong> (i.e., gcd(a, 26) = 1).</li>
+      <li><code>a⁻¹</code> is the <strong>modular inverse</strong> of <code>a</code> mod 26.</li>
+    </ul>
+
+    <h3>Valid ‘a’ Values (mod 26)</h3>
+    <p>The possible values for <code>a</code> such that gcd(a,26)=1 are:</p>
+    <div>
+      <span class="chip">1</span>
+      <span class="chip">3</span>
+      <span class="chip">5</span>
+      <span class="chip">7</span>
+      <span class="chip">9</span>
+      <span class="chip">11</span>
+      <span class="chip">15</span>
+      <span class="chip">17</span>
+      <span class="chip">19</span>
+      <span class="chip">21</span>
+      <span class="chip">23</span>
+      <span class="chip">25</span>
+    </div>
+
+    <h3>Worked Example</h3>
+    <div class="example-box">
+      <p>Let plaintext = <strong>HELLO</strong>, a = 5, b = 8</p>
+      <p>Then:</p>
+      <p>
+        1. H → 7 → (5×7 + 8) mod 26 = 17 → R <br>
+        2. E → 4 → (5×4 + 8) mod 26 = 2 → C <br>
+        3. L → 11 → (5×11 + 8) mod 26 = 11 → L <br>
+        4. L → 11 → (5×11 + 8) mod 26 = 11 → L <br>
+        5. O → 14 → (5×14 + 8) mod 26 = 0 → A
+      </p>
+      <p><strong>Ciphertext:</strong> RCLLA</p>
+    </div>
+
+    <h3>Decryption Example</h3>
+    <div class="example-box">
+      <p>
+        Using D(y) = a⁻¹ × (y − b) mod 26, where modular inverse of 5 is 21:
+      </p>
+      <p>
+        R → 17 → (21 × (17 − 8)) mod 26 = 7 → H <br>
+        C → 2 → (21 × (2 − 8)) mod 26 = 4 → E <br>
+        L → 11 → (21 × (11 − 8)) mod 26 = 11 → L <br>
+        L → 11 → (21 × (11 − 8)) mod 26 = 11 → L <br>
+        A → 0 → (21 × (0 − 8)) mod 26 = 14 → O
+      </p>
+      <p><strong>Plaintext:</strong> HELLO</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Affine Cipher Simulator — Cryptography Assignment</p>
+  </footer>
+</body>
+</html>

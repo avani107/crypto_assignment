@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affine Cipher — Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom right, #dbeafe, #ede9fe);
+      color: #222;
+    }
+
+    /* Navbar */
+    nav {
+      background: white;
+      padding: 15px 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      color: #4f46e5;
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #4f46e5;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 50px;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      color: #4338ca;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #444;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Cards Section */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      padding: 40px 60px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #4f46e5;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #333;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #555;
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>Affine Cipher</h1>
+    <ul>
+      <li><a href="index.html" style="color:#4f46e5;">Home</a></li>
+      <li><a href="theory.html">Theory</a></li>
+      <li><a href="simulation.html">Simulation</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h2>🔐 Welcome to the Affine Cipher Simulator</h2>
+    <p>Explore one of the classical encryption techniques that combine multiplication and addition to transform plain text into unreadable ciphertext.</p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h3>📘 Overview</h3>
+      <p>The Affine Cipher maps each letter to a numerical value and applies a linear function for encryption and decryption.</p>
+    </div>
+
+    <div class="card">
+      <h3>🧮 Working Principle</h3>
+      <p>Encryption uses <b>E(x) = (a × x + b) mod 26</b>, and decryption uses <b>D(y) = a⁻¹ × (y - b) mod 26</b>.</p>
+    </div>
+
+    <div class="card">
+      <h3>💡 Why Affine Cipher?</h3>
+      <p>It builds a strong foundation for understanding modular arithmetic and key dependencies in cryptography — a key step toward modern encryption systems.</p>
+    </div>
+
+    <div class="card">
+      <h3>⚙️ Try It Yourself</h3>
+      <p>Test encryption and decryption interactively in the simulation section.</p>
+      <a href="simulation.html" class="btn">Go to Simulation →</a>
+    </div>
+  </section>
+
+  <footer>
+    Affine Cipher Simulator — Cryptography Assignment
+  </footer>
+
+</body>
+</html>
